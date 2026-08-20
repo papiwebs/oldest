@@ -42,16 +42,15 @@ const effects = [
   }
 ];
 
+const IMAGE_DISPLAY_DURATION = 8000;
+
 export function LandingView({ onStart }: LandingViewProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [effectIndex, setEffectIndex] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % backgrounds.length);
-      
-      // Select a random effect, ensuring it's not the same as the previous one if possible
+    const effectInterval = setInterval(() => {
       setEffectIndex((prev) => {
         let next = Math.floor(Math.random() * effects.length);
         while (next === prev && effects.length > 1) {
@@ -59,10 +58,26 @@ export function LandingView({ onStart }: LandingViewProps) {
         }
         return next;
       });
-    }, 8000); // 8 seconds per background
+    }, IMAGE_DISPLAY_DURATION);
 
-    return () => clearInterval(interval);
+    return () => clearInterval(effectInterval);
   }, []);
+
+  useEffect(() => {
+    if (backgrounds[currentIndex].type !== "image") {
+      return;
+    }
+
+    const imageTimeout = setTimeout(() => {
+      setCurrentIndex((prev) => (prev + 1) % backgrounds.length);
+    }, IMAGE_DISPLAY_DURATION);
+
+    return () => clearTimeout(imageTimeout);
+  }, [currentIndex]);
+
+  const handleVideoEnded = () => {
+    setCurrentIndex((prev) => (prev + 1) % backgrounds.length);
+  };
 
   const currentBg = backgrounds[currentIndex];
   const currentEffect = effects[effectIndex];
@@ -96,9 +111,9 @@ export function LandingView({ onStart }: LandingViewProps) {
                 ref={videoRef}
                 src={currentBg.src}
                 autoPlay
-                loop
                 muted
                 playsInline
+                onEnded={handleVideoEnded}
                 className="w-full h-full object-cover opacity-60"
               />
             )}
