@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gitpapiweb.github.io/oldest/sitemap.xml

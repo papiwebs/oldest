@@ -1,12 +1,67 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://papilink.github.io/papilink/" />
-</div>
+# The Oldest
 
-# Papilink servicios web
+Experiencia web inmersiva para descubrir **The Oldest**, en Av. Elcano 3410,
+Belgrano, Buenos Aires. La aplicación combina una presentación audiovisual,
+un recorrido sobre mapa y contenido multimedia de los puntos de interés.
 
-This contains everything you need to run your app locally.
+## Demo
 
-View your service : https://www.google.com/search?sca_esv=96bbe75b45003a9a&sxsrf=APpeQnvaxFz3Dw_dDwsmJYQ4idWnrUTTFw%3A1787222434212&q=Papilink%20servicios%20web&stick=H4sIAAAAAAAAAONgU1I1qLA0TUpOSjIxMEq2ME41TkyyMqgwSbEwMLY0MUxOMje3NDRIXcQqFpBYkJmTmZetUJxaVJaZnJlfrFCemgQApPKL7UIAAAA&mat=CfDQa3fWKv15&ved=2ahUKEwiDk82ygq-WAxXsH7kGHbDPG9gQrMcEegQIIBAC
+[Visitar la experiencia](https://gitpapiweb.github.io/oldest)
 
-## Run Locally
+## Tecnologías
+
+- React 19 y TypeScript
+- Vite
+- Tailwind CSS
+- Motion para las transiciones
+- Leaflet y React Leaflet para el mapa
+- Lucide React para los iconos
+
+## Requisitos
+
+- Node.js 18 o superior
+- npm
+
+## Instalación
+
+```bash
+npm install
+```
+
+## Desarrollo local
+
+```bash
+npm run dev
+```
+
+La aplicación estará disponible en `http://localhost:3000`.
+
+## Comandos disponibles
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Inicia el servidor de desarrollo en el puerto 3000 |
+| `npm run build` | Genera la compilación de producción |
+| `npm run preview` | Sirve localmente la compilación generada |
+| `npm run lint` | Ejecuta la comprobación de ESLint |
+| `npm run deploy` | Publica la carpeta `dist` en GitHub Pages |
+
+## Estructura principal
+
+- `src/App.tsx`: coordina la pantalla de inicio, el mapa y el vídeo.
+- `src/components/LandingView.tsx`: presentación audiovisual inicial.
+- `src/components/MapView.tsx`: recorrido interactivo y puntos de interés.
+- `src/components/VideoOverlay.tsx`: reproducción del contenido multimedia.
+- `public/robots.txt`: instrucciones para los motores de búsqueda.
+- `assets/`: imágenes y vídeos utilizados por la experiencia.
+
+## Indexación
+
+El archivo `public/robots.txt` permite a los motores de búsqueda rastrear la
+experiencia pública e incluye la ubicación del sitemap. Si cambia el dominio,
+actualiza allí la directiva `Sitemap` antes de publicar.
+
+## Autoría
+
+Desarrollado por **Papiweb desarrollos informáticos**.
 
