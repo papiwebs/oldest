@@ -2,6 +2,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { X, Volume2, VolumeX } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
+const videoUrl = `${import.meta.env.BASE_URL}video.mp4`;
+
 interface VideoOverlayProps {
   onClose: () => void;
 }
@@ -45,7 +47,7 @@ export function VideoOverlay({ onClose }: VideoOverlayProps) {
       <div className="absolute inset-0 overflow-hidden bg-black">
         <video
           ref={videoRef}
-          src="/video.mp4"
+          src={videoUrl}
           autoPlay
           loop
           muted={muted}
