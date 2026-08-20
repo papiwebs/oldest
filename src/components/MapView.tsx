@@ -4,6 +4,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 const OLDEST_BAR_LOCATION: [number, number] = [-34.576161, -58.461937];
+const PAPIWEB_LOCATION: [number, number] = [-34.4751612, -58.5558244];
 
 // Custom icon replicating the glowing amber UI
 const customIcon = L.divIcon({
@@ -19,6 +20,28 @@ const customIcon = L.divIcon({
       </div>
       <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-black/80 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
         The Oldest Bar
+      </div>
+    </div>
+  `,
+  iconSize: [48, 48],
+  iconAnchor: [24, 24],
+});
+
+const papiwebIcon = L.divIcon({
+  className: "bg-transparent border-none",
+  html: `
+    <div class="relative group cursor-pointer w-full h-full flex items-center justify-center pointer-events-auto">
+      <div class="relative w-12 h-12 bg-black border border-cyan-400/60 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(34,211,238,0.45)] transition-transform duration-300 group-hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400">
+          <path d="M12 2v20"></path>
+          <path d="m17 5-5-3-5 3 5 3 5-3Z"></path>
+          <path d="m17 19-5 3-5-3 5-3 5 3Z"></path>
+          <path d="m7 8 5 3 5-3"></path>
+          <path d="m7 16 5-3 5 3"></path>
+        </svg>
+      </div>
+      <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-black/80 backdrop-blur-sm border border-white/10 px-3 py-1.5 rounded text-white text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
+        Papiweb desarrollos informáticos
       </div>
     </div>
   `,
@@ -56,8 +79,8 @@ export function MapView({ onPoiClick, showVideo }: MapViewProps) {
       </AnimatePresence>
 
       <MapContainer
-        center={OLDEST_BAR_LOCATION}
-        zoom={15}
+        center={[-34.52566, -58.50888]}
+        zoom={12}
         zoomControl={false}
         className="w-full h-full z-0"
         style={{ background: "#0a0a0a" }}
@@ -71,6 +94,7 @@ export function MapView({ onPoiClick, showVideo }: MapViewProps) {
           icon={customIcon}
           eventHandlers={{ click: onPoiClick }}
         />
+        <Marker position={PAPIWEB_LOCATION} icon={papiwebIcon} />
       </MapContainer>
     </motion.div>
   );
