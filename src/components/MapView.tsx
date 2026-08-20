@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "motion/react";
-import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -94,7 +94,15 @@ export function MapView({ onPoiClick, showVideo }: MapViewProps) {
           icon={customIcon}
           eventHandlers={{ click: onPoiClick }}
         />
-        <Marker position={PAPIWEB_LOCATION} icon={papiwebIcon} />
+        <Marker position={PAPIWEB_LOCATION} icon={papiwebIcon}>
+          <Popup>
+            <div className="space-y-1">
+              <strong className="block">Papiweb desarrollos informáticos</strong>
+              <a className="block" href="tel:1124532418">1124532418</a>
+              <a className="block" href="mailto:mgenialive@gmail.com">mgenialive@gmail.com</a>
+            </div>
+          </Popup>
+        </Marker>
       </MapContainer>
     </motion.div>
   );
